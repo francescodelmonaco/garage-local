@@ -1,4 +1,5 @@
-import { placeAnnotations, textWidth, type BarAnnotation } from "./annotations.ts"
+/** Stima prudente, utilizzabile anche nel rendering server senza misurazioni DOM. */
+export const textWidth = (text: string, size: number) => text.length * size * 0.6
 
 type LayoutOptions = {
     labels: string[]
@@ -6,7 +7,6 @@ type LayoutOptions = {
     width: number
     height: number
     tickFormat: (value: number) => string
-    annotations?: BarAnnotation[]
 }
 
 /** Tick tondi con margine sopra il massimo, anche per una serie tutta a zero. */
@@ -29,24 +29,23 @@ function labelIndices(labels: string[], width: number) {
     return labels.map((_, index) => index).filter((index) => index % step === 0)
 }
 
-export function createBarLayout({ labels, values, width, height, tickFormat, annotations = [] }: LayoutOptions) {
+export function createBarLayout({ labels, values, width, height, tickFormat }: LayoutOptions) {
     // Le spese non sono negative. Valori mancanti/non finiti non devono produrre SVG non validi.
     const amounts = labels.map((_, index) => Number.isFinite(values[index]) ? Math.max(0, values[index]) : 0)
     const ticks = roundTicks(amounts.reduce((max, value) => Math.max(max, value), 0))
     const paddingLeft = Math.min(width / 2, 12 + Math.max(...ticks.map((value) => textWidth(tickFormat(value), 12))))
-    const bottom = height - 26
+    // Etichette dei mesi a filo del bordo inferiore: il padding della card resta uguale sui 4 lati
+    const bottom = height - 20
     const band = (width - paddingLeft) / Math.max(1, labels.length)
     const barWidth = Math.max(2, band * 0.62)
     const x = (index: number) => paddingLeft + band * index + band / 2
-    const validAnnotations = annotations.filter(({ at }) => Number.isInteger(at) && at >= 0 && at < labels.length)
-    const notes = placeAnnotations(validAnnotations, x, width)
-    const noteRows = notes.reduce((count, note) => Math.max(count, note.row + 1), 0)
-    const top = 8 + noteRows * 14 + (noteRows ? 4 : 0)
+    const top = 8
     const maximum = ticks[ticks.length - 1]
     const y = (value: number) => top + Math.max(0, bottom - top) * (1 - value / maximum)
 
     return {
         paddingLeft,
+        band,
         bottom,
         top,
         ticks: ticks.map((value) => ({ value, label: tickFormat(value), y: y(value) })),
@@ -57,9 +56,7 @@ export function createBarLayout({ labels, values, width, height, tickFormat, ann
         })),
         bars: amounts.map((value, index) => ({
             index, value, x: x(index) - barWidth / 2, y: y(value), width: barWidth, height: Math.max(0, y(0) - y(value)),
-            annotations: validAnnotations.filter((note) => note.at === index).map((note) => note.label),
         })),
-        annotations: notes.map((note) => ({ ...note, y: top - 9 - note.row * 14, end: Math.max(top, y(amounts[note.at]) - 4) })),
     }
 }
 

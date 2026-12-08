@@ -28,8 +28,8 @@ immutati i dati. La build usa `next/font`: può richiedere accesso ai font remot
 | `npm run build` | Build di produzione con controllo delle route |
 | `npm run db:generate` | Genera migrazioni dalle modifiche allo schema |
 
-I check puri non richiedono il database. I test sono `lib/*.check.mjs`, con import
-espliciti dei moduli TypeScript supportati da Node. Per una modifica alla UI
+I check puri non richiedono il database. I test sono `*.check.mjs` accanto al modulo (`lib/`,
+`_lib/` delle pagine), con import relativi ed estensione `.ts` supportati da Node. Per una modifica alla UI
 verifica anche la pagina nel browser a dimensioni desktop e mobile, inclusi
 caricamento, errore e stato vuoto quando pertinenti. `verify` non sostituisce
 questa verifica né copre l'integrazione con PostgreSQL.

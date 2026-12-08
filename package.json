@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check": "node lib/deadlines.check.mjs && node lib/financing.check.mjs && node lib/input-validation.check.mjs && node lib/session.check.mjs && node lib/charts.check.mjs",
+    "check": "node lib/deadlines.check.mjs && node lib/financing.check.mjs && node lib/input-validation.check.mjs && node lib/session.check.mjs && node lib/charts.check.mjs && node \"app/(app)/dashboard/_lib/expenses.check.mjs\"",
     "check:structure": "node scripts/check-structure.mjs",
     "verify": "npm run lint && npm run typecheck && npm run check && npm run check:structure",
     "db:generate": "drizzle-kit generate",

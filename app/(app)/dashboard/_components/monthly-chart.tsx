@@ -7,7 +7,8 @@ import { Panel } from "@/components/panel"
 import { euro, euroRound } from "@/lib/format"
 import type { MonthlyExpense } from "@/lib/types"
 import { cn } from "@/lib/utils"
-import { annotatePeak, MONTHS, monthlyValues, SERIES, sumExpenses, type Series } from "../_lib/expenses"
+import { MonthTooltip } from "./month-tooltip"
+import { MONTHS, monthlyValues, SERIES, sumExpenses, type Series } from "../_lib/expenses"
 
 /** Spese mensili di un anno: le categorie sono le schede del grafico. `filters` sono i select di veicolo e anno. */
 export function MonthlyChart({ rows, year, filters }: { rows: MonthlyExpense[]; year: number; filters: React.ReactNode }) {
@@ -41,7 +42,7 @@ export function MonthlyChart({ rows, year, filters }: { rows: MonthlyExpense[]; 
                     format={euro}
                     tickFormat={euroRound}
                     height={180}
-                    annotations={series.categories === null ? annotatePeak(rows, year, values) : []}
+                    tooltip={(index) => <MonthTooltip rows={rows} year={year} month={index + 1} series={series} />}
                 />
             )}
         </Panel>

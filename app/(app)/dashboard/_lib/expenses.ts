@@ -1,5 +1,4 @@
-import { euroRound } from "@/lib/format"
-import type { MonthlyExpense } from "@/lib/types"
+import type { MonthlyExpense } from "../../../../lib/types.ts"
 
 export const MONTHS = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
 
@@ -29,15 +28,13 @@ export function monthlyValues(rows: MonthlyExpense[], year: number, categories: 
     return MONTHS.map((_, i) => rows.filter((r) => r.year === year && r.month === i + 1 && inCategories(r, categories)).reduce((t, r) => t + r.total, 0))
 }
 
-/** Un mese più di tre volte la mediana dei mesi con spese prende un'etichetta con la sua voce principale. */
-export function annotatePeak(rows: MonthlyExpense[], year: number, values: number[]) {
-    const nonZero = values.filter((v) => v > 0).sort((a, b) => a - b)
-    if (nonZero.length < 3) return []
-    const median = nonZero[Math.floor(nonZero.length / 2)]
-    const peak = values.indexOf(Math.max(...values))
-    if (values[peak] < median * 3) return []
-    const top = rows.filter((r) => r.year === year && r.month === peak + 1).sort((a, b) => b.total - a.total)[0]
-    if (!top) return []
-    const label = CATEGORY_LABELS[top.category]
-    return [{ at: peak, label: `${label ?? top.category} ${euroRound(top.total)}`, short: label }]
+/** Voci di un mese (1-12) della serie, dalla più alta, con l'etichetta leggibile della categoria. */
+export function monthBreakdown(rows: MonthlyExpense[], year: number, month: number, categories: readonly string[] | null) {
+    const totals = new Map<string, number>()
+    for (const row of rows) {
+        if (row.year === year && row.month === month && inCategories(row, categories) && row.total > 0) {
+            totals.set(row.category, (totals.get(row.category) ?? 0) + row.total)
+        }
+    }
+    return [...totals].map(([category, total]) => ({ category, label: CATEGORY_LABELS[category] ?? category, total })).sort((a, b) => b.total - a.total)
 }
