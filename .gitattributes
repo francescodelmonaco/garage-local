@@ -1,1 +1,5 @@
 *.check.mjs linguist-vendored
+# Clone su Windows: LF per il codice e gli script sh, CRLF per gli script Windows
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
