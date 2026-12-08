@@ -14,7 +14,7 @@ un solo utente su una macchina o rete locale. Non esiste un modello multiutente.
 | `hooks/` | Query, mutazioni e risorse client condivise |
 | `lib/` | Dominio, formattazione, metadati e utilità |
 | `db/`, `drizzle/` | Connessione/schema e migrazioni versionate |
-| `scripts/` | Backup, ripristino e controlli della repository |
+| `scripts/` | Backup, ripristino, avvio e arresto su Windows e macOS, controlli della repository |
 
 Le pagine interattive usano TanStack Query attraverso `hooks/queries.ts`.
 `lib/fetcher.ts` traduce gli errori API e rimanda al login sulle risposte 401.

@@ -35,6 +35,26 @@ docker compose up -d --build
 Apri http://localhost:3001. Le migrazioni partono da sole all'avvio; i dati
 restano nel volume Docker `pgdata`.
 
+### Avvio su Windows
+
+Requisiti: [Docker Desktop](https://www.docker.com/products/docker-desktop/) e
+[Git](https://git-scm.com/download/win). Dopo il clone, doppio clic su
+`scripts\windows\avvia.cmd`. Al primo avvio lo script chiede la passphrase, crea `.env`
+con segreti casuali e mette sul desktop i collegamenti **Avvia Garage** e **Ferma Garage**.
+
+- **Avvia Garage** apre Docker Desktop se è spento, avvia l'app (ricostruendola se il
+  codice è cambiato) e apre il browser.
+- **Ferma Garage** salva un backup in `backups/` e ferma i container di Garage;
+  Docker Desktop resta aperto.
+
+Per aggiornare: `git pull` nella cartella della repo, poi **Avvia Garage**.
+
+### Avvio su macOS
+
+Requisito: [Docker Desktop](https://www.docker.com/products/docker-desktop/). Dopo il
+clone, doppio clic su `scripts/macos/avvia.command`: fa le stesse cose della versione
+Windows e crea sul desktop **Avvia Garage** e **Ferma Garage**, con lo stesso backup alla chiusura.
+
 Dopo una modifica al codice ricostruisci e riavvia solo l'app (il database resta
 com'è):
 
@@ -67,7 +87,18 @@ npm run db:backup                           # crea backups/garage-AAAAMMGG-HHMMS
 npm run db:restore -- backups/<file>.dump   # sostituisce i dati attuali
 ```
 
-Gli script usano il container `db`: non serve `pg_dump` sull'host.
+Gli script usano il container `db`: non serve `pg_dump` sull'host. **Ferma Garage**
+crea lo stesso backup a ogni chiusura. Restano solo gli ultimi 5 backup: i più vecchi
+vengono cancellati a ogni nuovo backup. I backup restano nella cartella della repo, sullo
+stesso disco dei dati: copiali ogni tanto su un disco esterno o nel cloud.
+
+Su Windows, senza `sh`, il restore si fa da PowerShell nella cartella della repo
+(sostituisce i dati attuali):
+
+```powershell
+docker compose cp backups\<file>.dump db:/tmp/restore.dump
+docker compose exec db pg_restore -U garage -d garage --clean --if-exists --no-owner /tmp/restore.dump
+```
 
 ## Sviluppo
 
