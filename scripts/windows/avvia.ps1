@@ -59,13 +59,11 @@ if ($LASTEXITCODE -ne 0) { Stop-WithError 'Avvio non riuscito' }
 
 $match = Select-String -Path .env -Pattern '^APP_PORT=(\d+)'
 $port = if ($match) { $match.Matches[0].Groups[1].Value } else { '3001' }
-$url = "http://localhost:$port"
+# curl.exe su 127.0.0.1: Invoke-WebRequest di PowerShell 5.1 cerca il proxy di sistema e
+# "localhost" prova prima ::1, dove Docker non ascolta; ogni tentativo poteva scadere
 for ($i = 0; $i -lt 30; $i++) {
-    try {
-        Invoke-WebRequest "$url/login" -UseBasicParsing -TimeoutSec 2 | Out-Null
-        break
-    } catch {
-        Start-Sleep 1
-    }
+    curl.exe -fs -o NUL --max-time 2 "http://127.0.0.1:$port/login"
+    if ($LASTEXITCODE -eq 0) { break }
+    Start-Sleep 1
 }
-Start-Process $url
+Start-Process "http://localhost:$port"

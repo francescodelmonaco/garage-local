@@ -45,10 +45,9 @@ echo "Avvio di Garage (al primo avvio la build richiede qualche minuto)..."
 docker compose up -d --build || fail "Avvio non riuscito"
 
 port="$(sed -n 's/^APP_PORT=\([0-9][0-9]*\).*/\1/p' .env)"
-url="http://localhost:${port:-3001}"
 i=0
-until curl -fs -o /dev/null --max-time 2 "$url/login" || [ "$i" -ge 30 ]; do
+until curl -fs -o /dev/null --max-time 2 "http://127.0.0.1:${port:-3001}/login" || [ "$i" -ge 30 ]; do
     i=$((i + 1))
     sleep 1
 done
-open "$url"
+open "http://localhost:${port:-3001}"

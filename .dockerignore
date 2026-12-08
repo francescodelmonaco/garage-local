@@ -3,3 +3,10 @@ node_modules
 .env
 backups
 .git
+# Non servono alla build: una loro modifica non deve invalidare la cache di `COPY . .`
+docs
+scripts
+*.md
+tsconfig.tsbuildinfo
+.DS_Store
+.claude

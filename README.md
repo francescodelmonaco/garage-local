@@ -49,6 +49,11 @@ con segreti casuali e mette sul desktop i collegamenti **Avvia Garage** e **Ferm
 
 Per aggiornare: `git pull` nella cartella della repo, poi **Avvia Garage**.
 
+Dopo il primo avvio, con Docker Desktop già aperto, Garage parte in pochi secondi. Se Docker
+Desktop è spento, l'attesa più lunga è il suo avvio (anche un paio di minuti su un PC lento):
+attiva in Docker Desktop *Settings → General → Start Docker Desktop when you sign in* per
+trovarlo già pronto.
+
 ### Avvio su macOS
 
 Requisito: [Docker Desktop](https://www.docker.com/products/docker-desktop/). Dopo il

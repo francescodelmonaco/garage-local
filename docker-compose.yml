@@ -15,6 +15,9 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+      # All'avvio controlla ogni secondo: l'app aspetta il database sano prima di partire
+      start_period: 30s
+      start_interval: 1s
 
   app:
     build: .
