@@ -1,8 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { toast } from "sonner"
-import { FORM_ERROR_ID, FormField } from "@/components/form-field"
+import { FORM_ERROR_ID, FormField, fieldId } from "@/components/form-field"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useApiMutation } from "@/hooks/queries"
@@ -34,14 +34,13 @@ export function RecordForm({ open, onClose, ...props }: RecordFormProps) {
 }
 
 function RecordFormBody({ title, fields, initial = {}, request, successMessage, onSaved, onClose }: Omit<RecordFormProps, "open">) {
-    const formRef = useRef<HTMLFormElement>(null)
     const [error, setError] = useState<{ message: string; field?: string } | null>(null)
     const [brand, setBrand] = useState(String(initial.brand ?? ""))
     const mutation = useApiMutation((body: Values) => ({ ...request, body }))
     const suggestions = useBrandSuggestions(fields.some((field) => field.suggest), brand)
 
     useEffect(() => {
-        if (error?.field) formRef.current?.querySelector<HTMLElement>(`[name="${error.field}"]`)?.focus()
+        if (error?.field) document.getElementById(fieldId(error.field))?.focus()
     }, [error])
 
     function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -62,7 +61,7 @@ function RecordFormBody({ title, fields, initial = {}, request, successMessage, 
             <DialogHeader className="px-6 pt-6">
                 <DialogTitle>{title}</DialogTitle>
             </DialogHeader>
-            <form ref={formRef} id="record-form" onSubmit={submit} noValidate className="grid gap-4 overflow-y-auto px-6 pb-2">
+            <form id="record-form" onSubmit={submit} noValidate className="grid gap-4 overflow-y-auto px-6 pb-2">
                 {fields.map((field) => (
                     <FormField
                         key={field.name}

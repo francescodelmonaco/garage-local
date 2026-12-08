@@ -2,9 +2,11 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { NativeSelect } from "@/components/ui/native-select"
+import { ChoiceSelect } from "@/components/choice-select"
 import { REGISTER_NAMES, registerMeta, type RegisterName } from "@/lib/register-meta"
 import { cn } from "@/lib/utils"
+
+const REGISTER_OPTIONS = REGISTER_NAMES.map((name) => ({ value: name, label: registerMeta[name].title }))
 
 /** Schede a sottolineatura dei registri su una riga da 1px: link ad altre schermate, oppure (onSelect) schede locali. */
 export function RegisterTabs({ current, onSelect }: { current: RegisterName; onSelect?: (name: RegisterName) => void }) {
@@ -15,11 +17,9 @@ export function RegisterTabs({ current, onSelect }: { current: RegisterName; onS
 
     return (
         <div className="mb-4 min-w-0">
-            {/* Telefono: un select al posto di cinque schede che non ci stanno */}
-            <NativeSelect aria-label="Registro" value={current} onChange={(e) => select(e.target.value as RegisterName)}
-                className="rounded-full pl-4 text-base sm:hidden">
-                {REGISTER_NAMES.map((name) => <option key={name} value={name}>{registerMeta[name].title}</option>)}
-            </NativeSelect>
+            {/* Telefono: un menu al posto di cinque schede che non ci stanno */}
+            <ChoiceSelect aria-label="Registro" value={current} onValueChange={(name) => select(name as RegisterName)}
+                className="rounded-full pl-4 sm:hidden" options={REGISTER_OPTIONS} />
             <div role={onSelect ? "tablist" : undefined} className="hidden gap-6 border-b border-rule sm:flex">
                 {REGISTER_NAMES.map((name) => onSelect ? (
                     <button key={name} role="tab" aria-selected={current === name} className={tabClass(name)} onClick={() => onSelect(name)}>

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Stat, StatGroup } from "@/components/panel"
-import { NativeSelect } from "@/components/ui/native-select"
+import { ChoiceSelect, toChoices } from "@/components/choice-select"
 import { day, euro, plural, vehicleName } from "@/lib/format"
 import type { DashboardData } from "@/lib/types"
 import { cn } from "@/lib/utils"
@@ -11,7 +11,7 @@ import { DeadlinesPanel } from "./deadlines-panel"
 import { MonthlyChart } from "./monthly-chart"
 import { RecentPanel } from "./recent-panel"
 
-const FILTER_CLASS = "h-9 w-auto rounded-full bg-transparent text-sm"
+const FILTER_CLASS = "h-9 w-auto rounded-full bg-transparent pl-4 md:text-sm"
 
 /** Corpo della panoramica: saldi dell'anno, grafico mensile, scadenze, ultime righe. */
 export function Overview({ data }: { data: DashboardData }) {
@@ -35,14 +35,11 @@ export function Overview({ data }: { data: DashboardData }) {
     const filters = (
         <div className="flex gap-2">
             {multi && (
-                <NativeSelect aria-label="Veicolo" value={vehicleId} onChange={(e) => setVehicleId(e.target.value)} className={FILTER_CLASS}>
-                    <option value="">Tutti i veicoli</option>
-                    {data.vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleName(v)}</option>)}
-                </NativeSelect>
+                <ChoiceSelect aria-label="Veicolo" value={vehicleId} onValueChange={setVehicleId} className={FILTER_CLASS}
+                    emptyLabel="Tutti i veicoli" options={data.vehicles.map((v) => ({ value: v.id, label: vehicleName(v) }))} />
             )}
-            <NativeSelect aria-label="Anno" value={year} onChange={(e) => setYear(Number(e.target.value))} className={FILTER_CLASS}>
-                {years.map((y) => <option key={y}>{y}</option>)}
-            </NativeSelect>
+            <ChoiceSelect aria-label="Anno" value={String(year)} onValueChange={(y) => setYear(Number(y))} className={cn(FILTER_CLASS, "num")}
+                options={toChoices(years)} />
         </div>
     )
 
