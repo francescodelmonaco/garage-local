@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Garage", description: "Libretto digi
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="it" className={`dark ${manrope.variable} ${geistMono.variable}`}>
-            <body className="min-h-dvh font-sans"><Providers>{children}</Providers></body>
+            <body className="min-h-dvh font-sans" suppressContentEditableWarning><Providers>{children}</Providers></body>
         </html>
     )
 }
