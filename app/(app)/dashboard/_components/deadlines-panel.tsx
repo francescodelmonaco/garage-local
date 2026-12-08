@@ -3,8 +3,9 @@
 import { addMonths, differenceInCalendarDays, format, parseISO } from "date-fns"
 import { it } from "date-fns/locale"
 import Link from "next/link"
-import { Deadline, DeadlineLabel, LicensePlate, Note } from "@/components/bits"
+import { DeadlineChip, LicensePlate, Note } from "@/components/bits"
 import { Panel } from "@/components/panel"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { DEADLINE_LABELS, DEADLINE_LINKS, clusterMarks, daysUntil, deadlineStatus } from "@/lib/deadlines"
 import { day, vehicleName } from "@/lib/format"
 import type { Deadline as DeadlineRow } from "@/lib/types"
@@ -19,20 +20,18 @@ export function DeadlinesPanel({ deadlines, multi }: { deadlines: DeadlineRow[];
             ) : (
                 <>
                     <Timeline deadlines={deadlines} multi={multi} />
-                    <ul className="grid divide-y divide-rule">
+                    <ul className="grid divide-y divide-rule [&>li:first-child>a]:pt-0 [&>li:last-child>a]:pb-0">
                         {deadlines.map((d) => (
                             <li key={`${d.kind}-${d.id}`}>
-                                <Link href={DEADLINE_LINKS[d.kind]} className="grid min-h-14 gap-1 py-2 transition-colors hover:text-foreground">
-                                    <span className="flex items-center justify-between gap-2">
-                                        <span className="text-sm font-medium">
-                                            <KindBadge deadline={d} className="mr-2 inline-flex bg-muted" />
-                                            <DeadlineLabel deadline={d} />
+                                <Link href={DEADLINE_LINKS[d.kind]} className="grid min-h-12 content-center gap-1 py-2.5 transition-colors hover:text-foreground">
+                                    <span className="flex items-center justify-between gap-2 text-sm">
+                                        <span className="flex items-center gap-2 font-medium">
+                                            <KindBadge deadline={d} className="inline-flex bg-muted" />
+                                            {DEADLINE_LABELS[d.kind]}
                                         </span>
-                                        {multi && <LicensePlate plate={d.vehicle.plate} />}
+                                        {d.date ? <DeadlineChip date={d.date} /> : <span className="text-xs text-muted-foreground">Data di pagamento mancante</span>}
                                     </span>
-                                    <span className="pl-7 text-sm">
-                                        {d.date ? <Deadline date={d.date} /> : <span className="text-muted-foreground">Inserisci la data di pagamento.</span>}
-                                    </span>
+                                    {multi && <LicensePlate plate={d.vehicle.plate} className="ml-7" />}
                                 </Link>
                             </li>
                         ))}
@@ -68,10 +67,14 @@ function Timeline({ deadlines, multi }: { deadlines: DeadlineRow[]; multi: boole
                                 return (
                                     <span key={items[0].d.kind} className="absolute top-1 flex" style={{ left: `calc(${at * 100}% - ${at * width}px)` }}>
                                         {items.map(({ d }, i) => (
-                                            <KindBadge key={d.kind} deadline={d} title={`${DEADLINE_LABELS[d.kind]}: ${day(d.date)}`}
-                                                style={{ animationDelay: `${i * 60}ms` }}
-                                                className={cn("flex text-background shadow-sm ring-2 ring-muted not-first:-ml-2 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-50 motion-safe:duration-300 motion-safe:fill-mode-both",
-                                                    deadlineStatus(daysUntil(d.date)) === "ok" ? "bg-foreground" : "bg-destructive")} />
+                                            <Tooltip key={d.kind}>
+                                                <TooltipTrigger asChild>
+                                                    <KindBadge deadline={d} style={{ animationDelay: `${i * 60}ms` }}
+                                                        className={cn("flex text-background shadow-sm ring-2 ring-muted not-first:-ml-2 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-50 motion-safe:duration-300 motion-safe:fill-mode-both",
+                                                            deadlineStatus(daysUntil(d.date)) === "ok" ? "bg-foreground" : "bg-destructive")} />
+                                                </TooltipTrigger>
+                                                <TooltipContent>{DEADLINE_LABELS[d.kind]}: <span className="num">{day(d.date)}</span></TooltipContent>
+                                            </Tooltip>
                                         ))}
                                     </span>
                                 )

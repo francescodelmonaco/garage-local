@@ -15,7 +15,7 @@ export function DesktopTable({ meta, rows, showVehicle, sort, onSort, actions }:
     return (
         <Table>
             <TableHeader>
-                <TableRow className="hover:bg-transparent">
+                <TableRow>
                     {showVehicle && <TableHead><SortButton onClick={() => onSort("vehicle")}>Veicolo{sortIcon("vehicle")}</SortButton></TableHead>}
                     {meta.columns.map((column) => (
                         <TableHead key={column.key} className={cn(isNumericColumn(column) && "text-right")}>
