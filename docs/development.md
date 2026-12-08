@@ -45,6 +45,9 @@ Per prove con scritture o screenshot usa un database separato nello stesso conta
 (`docker compose exec db createdb -U garage garage_demo`) e passa a `npm run dev`
 un `DATABASE_URL` che punta a `garage_demo`.
 
+`.dockerignore` esclude dalla build `docs/`, `scripts/` e i `*.md`, così modificarli non
+invalida la cache di Docker: un file che serve alla build non va messo lì.
+
 ## Convenzioni
 
 - Leggi le guide della versione installata in `node_modules/next/dist/docs/`

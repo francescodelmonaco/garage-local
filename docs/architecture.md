@@ -55,6 +55,8 @@ non ci sono globali sul browser né una libreria di grafici aggiuntiva.
 
 - Scadenze: solo l'ultima polizza, revisione e bollo del veicolo sono correnti;
   le altre righe restano nello storico. Il bollo scade un anno dopo il pagamento.
+  Lo stato (scaduta, entro `SOON_DAYS` = 30 giorni, valida) viene da `lib/deadlines.ts`;
+  `DeadlineChip` in `components/bits.tsx` lo mostra uguale in registri, schede e dashboard.
 - Finanziamento: il veicolo deve avere una data di acquisto non successiva alla
   prima rata. Il vincolo è protetto anche da un trigger nella migrazione SQL.
 - `lib/financing.ts` calcola rate, residuo, maxi-rata ed estinzione per scheda e
@@ -69,3 +71,6 @@ non ci sono globali sul browser né una libreria di grafici aggiuntiva.
 `lib/session.ts` contiene firma e durata. Il login non ha rate limit.
 `instrumentation.ts` applica le migrazioni all'avvio del runtime Node, anche in
 sviluppo: usa un database dedicato per prove che richiedono scritture.
+In Docker l'app parte solo con il database sano (healthcheck ogni secondo all'avvio).
+Gli script di avvio aspettano `/login` su `127.0.0.1`, non `localhost`: su Windows
+`localhost` prova prima `::1`, dove Docker non ascolta.

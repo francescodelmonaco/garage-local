@@ -7,7 +7,7 @@ in un unico posto. Pensato per un solo utente, in locale, protetto da passphrase
 
 ## Funzionalità
 
-- **Panoramica:** spesa dell'anno a confronto con l'anno precedente, grafico mensile per categoria, scadenze dei prossimi 12 mesi.
+- **Panoramica:** spesa dell'anno a confronto con l'anno precedente, grafico mensile per categoria con il dettaglio del mese al passaggio, scadenze dei prossimi 12 mesi su una timeline.
 - **Veicoli:** scheda per ogni mezzo con costi, scadenze, acquisto e piano di finanziamento.
 - **Registri:** rifornimenti, manutenzioni, assicurazioni, bollo e revisioni, con ricerca, ordinamento e paginazione.
 - **Scadenze:** calcolate sull'ultima polizza, bollo e revisione; le righe precedenti restano come storico.
