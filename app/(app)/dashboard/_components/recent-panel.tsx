@@ -13,7 +13,7 @@ const RECENT = {
         article: "gli",
         ending: "i",
         title: (row: RegisterRow) => (row.station as string | null) ?? "Rifornimento",
-        detail: (row: RegisterRow) => num(row.liters as number, "l"),
+        detail: (row: RegisterRow) => row.liters == null ? null : num(row.liters as number, "l"),
     },
     manutenzioni: {
         article: "le",
@@ -47,7 +47,7 @@ export function RecentPanel({ name }: { name: keyof typeof RECENT }) {
                             {data.rows.slice(0, 4).map((row) => {
                                 const extra = detail(row)
                                 return (
-                                    <li key={row.id} className="flex h-14 items-center justify-between gap-4">
+                                    <li key={row.id} className="flex items-center justify-between gap-4 py-2.5 first:pt-0 last:pb-0">
                                         <span className="grid min-w-0">
                                             <span className="truncate text-sm">{title(row)}</span>
                                             <span className="truncate text-xs text-faint">{day(row.date as string)}{extra && ` · ${extra}`}</span>

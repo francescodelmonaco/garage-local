@@ -1,0 +1,3 @@
+ALTER TABLE "refuelings" DROP CONSTRAINT "refuelings_valid_details";--> statement-breakpoint
+ALTER TABLE "refuelings" ALTER COLUMN "liters" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "refuelings" ADD CONSTRAINT "refuelings_valid_details" CHECK ("refuelings"."cost" > 0 and ("refuelings"."liters" is null or "refuelings"."liters" > 0) and ("refuelings"."price_per_liter" is null or "refuelings"."price_per_liter" > 0));

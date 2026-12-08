@@ -88,7 +88,7 @@ export const registerMeta: Record<RegisterName, RegisterMeta> = {
             vehicle,
             { name: "date", label: "Data rifornimento", type: "date", required: true },
             { name: "cost", label: "Costo (€)", type: "number", required: true },
-            { name: "liters", label: "Litri (l)", type: "number", required: true },
+            { name: "liters", label: "Litri (l)", type: "number" },
             { name: "fuel_type", label: "Tipo carburante", type: "select", options: FUEL_TYPES },
             { name: "station", label: "Stazione di servizio", type: "text" },
             { name: "notes", label: "Note", type: "textarea" },

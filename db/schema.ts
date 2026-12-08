@@ -41,7 +41,7 @@ export const refuelings = pgTable("refuelings", {
   vehicle_id: vehicleRef(),
   date: date("date").notNull(),
   cost: money("cost").notNull(),
-  liters: money("liters").notNull(),
+  liters: money("liters"),
   price_per_liter: money("price_per_liter"),
   fuel_type: fuelTypeEnum("fuel_type"),
   station: text("station"),
@@ -49,7 +49,7 @@ export const refuelings = pgTable("refuelings", {
   ...timestamps,
 }, (t) => [
   index("refuelings_vehicle_id_idx").on(t.vehicle_id),
-  check("refuelings_valid_details", sql`${t.cost} > 0 and ${t.liters} > 0 and (${t.price_per_liter} is null or ${t.price_per_liter} > 0)`),
+  check("refuelings_valid_details", sql`${t.cost} > 0 and (${t.liters} is null or ${t.liters} > 0) and (${t.price_per_liter} is null or ${t.price_per_liter} > 0)`),
 ])
 
 export const maintenances = pgTable("maintenances", {

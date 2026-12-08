@@ -44,11 +44,11 @@ export const refuelingInputSchema = z.object({
     vehicle_id: vehicleId,
     date: date("Scegli una data valida per il rifornimento."),
     cost: required(cost.positive("Inserisci un costo maggiore di zero.")),
-    liters: required(number("Inserisci litri validi.").positive("Inserisci litri maggiori di zero.")),
+    liters: optional(number("Inserisci litri validi.").positive("Inserisci litri maggiori di zero.")),
     fuel_type: optionalOneOf(FUEL_TYPES, "Scegli un carburante valido."),
     station: optionalText,
     notes: optionalText,
-}).transform((value) => ({ ...value, price_per_liter: Math.round((value.cost / value.liters) * 1000) / 1000 }))
+}).transform((value) => ({ ...value, price_per_liter: value.liters ? Math.round((value.cost / value.liters) * 1000) / 1000 : null }))
 
 export const insuranceInputSchema = z.object({
     vehicle_id: vehicleId,
